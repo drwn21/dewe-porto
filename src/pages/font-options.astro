@@ -1,0 +1,73 @@
+---
+import '@fontsource-variable/manrope';
+import '@fontsource-variable/newsreader';
+const fonts = [
+  { id: 'a', name: 'Newsreader', note: 'Font sekarang. Personal, editorial, dan lebih ekspresif.', family: "'Newsreader Variable', Georgia, serif", weight: 450 },
+  { id: 'b', name: 'Instrument Sans', note: 'Pilihan gue. Bersih dan profesional buat portfolio sekaligus jasa web.', family: "'Instrument Sans', sans-serif", weight: 550 },
+  { id: 'c', name: 'Space Grotesk', note: 'Lebih terasa tech, dengan bentuk huruf yang punya karakter.', family: "'Space Grotesk', sans-serif", weight: 500 },
+  { id: 'd', name: 'Manrope', note: 'Konsisten dengan body website sekarang. Modern dan lebih tegas.', family: "'Manrope Variable', sans-serif", weight: 550 }
+];
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pilihan font — Darwin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;550;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header>
+      <a href="/">← Portfolio</a>
+      <h1>Pilih font untuk hero</h1>
+      <p>Headline dan isi yang sama, dengan empat pilihan tipografi.</p>
+      <nav aria-label="Pilihan font">{fonts.map(font => <a href={`#font-${font.id}`}>{font.id.toUpperCase()} · {font.name}</a>)}</nav>
+    </header>
+    <main>
+      {fonts.map(font => (
+        <section id={`font-${font.id}`}>
+          <div class="option-label">
+            <h2>{font.id.toUpperCase()} — {font.name}</h2>
+            <p>{font.note}</p>
+          </div>
+          <div class="sample" style={`--headline-font: ${font.family}; --headline-weight: ${font.weight}`}>
+            <h3>Solving Your<br />Digital Challenges.</h3>
+            <p>Building business websites, custom web applications, and automation that help businesses move forward. Working alongside UI/UX teams, I bring ideas and designs to life through reliable development and thoughtful user experiences.</p>
+            <div class="actions"><span>Explore my work</span><a href="/#services">Start a project ↗</a></div>
+            <div class="service-sample"><strong>Custom web applications</strong><span>Dashboards, systems, and automation.</span></div>
+          </div>
+        </section>
+      ))}
+    </main>
+    <footer>Font sources <a href="https://fonts.google.com/specimen/Instrument+Sans">Instrument Sans</a> · <a href="https://fonts.google.com/specimen/Space+Grotesk">Space Grotesk</a></footer>
+  </body>
+</html>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; color: #222; background: #f8f8f6; font-family: 'Manrope Variable', Arial, sans-serif; }
+  header { padding: 32px 5vw; border-bottom: 1px solid #ccc; }
+  a { color: inherit; }
+  h1 { margin: 24px 0 12px; font-size: 30px; letter-spacing: -.04em; }
+  header p { color: #666; }
+  nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  nav a { text-decoration: none; border: 1px solid #aaa; padding: 9px 16px; font-size: 13px; }
+  main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; padding: 32px 5vw; }
+  section { min-width: 0; scroll-margin-top: 20px; }
+  .option-label { min-height: 88px; }
+  h2 { margin: 0 0 8px; font-size: 20px; }
+  .option-label p { font-size: 13px; color: #666; line-height: 1.5; margin: 0 0 20px; }
+  .sample { padding: clamp(24px, 3vw, 44px); border: 1px solid #bbb; background: #f0f0ec; }
+  h3 { font: var(--headline-weight) clamp(33px, 3.65vw, 60px)/1.05 var(--headline-font); letter-spacing: -.055em; margin: 0 0 28px; }
+  .sample > p { color: #666; font-size: 15px; line-height: 1.8; margin: 0; }
+  .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; margin-top: 28px; font-size: 13px; }
+  .actions span { border-bottom: 1px solid; padding-bottom: 3px; }
+  .actions a { color: #fff; background: #222; text-decoration: none; padding: 12px 16px; }
+  .service-sample { margin-top: 32px; padding-top: 20px; border-top: 1px solid #bbb; display: grid; gap: 8px; }
+  .service-sample strong { font: 550 22px/1.3 var(--headline-font); letter-spacing: -.03em; }
+  .service-sample span { font-size: 12px; color: #666; }
+  footer { padding: 0 5vw 32px; color: #666; font-size: 12px; }
+  @media(max-width: 720px) { main { grid-template-columns: 1fr; } h3 { font-size: clamp(32px, 7vw, 48px); } .option-label { min-height: 0; } }
+</style>

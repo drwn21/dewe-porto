@@ -1,10 +1,11 @@
 ---
 import '@fontsource-variable/manrope';
-import '@fontsource-variable/newsreader';
+import '@fontsource-variable/instrument-sans';
 import '../styles/global.css';
 import WorkList from '../components/WorkList.astro';
 import Services from '../components/Services.astro';
-const headline = ['DARWIN', 'ANATHAPINDIKA.'];
+import SocialLinks from '../components/SocialLinks.astro';
+const headline = ['Solving Your', 'Digital Challenges.'];
 ---
 <!doctype html>
 <html lang="en">
@@ -27,13 +28,12 @@ const headline = ['DARWIN', 'ANATHAPINDIKA.'];
     <section class="hero" aria-label="Introduction">
       <div class="hero-layout">
         <div class="hero-content">
-          <p class="eyebrow">Independent web developer · Indonesia</p>
           <h1 class="headline" aria-label={headline.join(' ')}>
             {headline.map((line) => <span class="hero-line" aria-hidden="true">{line.split(/(\s+)/).map(word => word.trim() ? <span class="word">{Array.from(word).map(char => <span class="letter">{char}</span>)}</span> : ' ')}</span>)}
           </h1>
           <div class="hero-bottom" data-reveal>
             <div class="hero-description">
-              <p>I build business websites, custom web apps, business systems, and automation.</p>
+              <p>Building business websites, custom web applications, and automation that help businesses move forward. Working alongside UI/UX teams, I bring ideas and designs to life through reliable development and thoughtful user experiences.</p>
             </div>
             <div class="hero-actions"><a class="text-link" href="#work">Explore my work</a><a class="solid-link" href="#services">Start a project</a></div>
           </div>
@@ -49,7 +49,7 @@ const headline = ['DARWIN', 'ANATHAPINDIKA.'];
           <p>I'm an independent web developer based in Indonesia. I build business websites, custom web applications, business systems, and automation around the way people and businesses work.</p>
           <p>I work alongside UI/UX teams to bring ideas and designs to life through development. From responsive layouts to everyday interactions and the systems behind them, I focus on making the finished product functional, reliable, and comfortable to use.</p>
         </div>
-        <figure class="profile-photo"><img src="/images/darwin-profile-bw.png" alt="Darwin Anathapindika at an exhibition" loading="lazy" /></figure>
+        <figure class="profile-photo"><img src="/images/darwin-profile.jpg" alt="Darwin Anathapindika at an exhibition" loading="lazy" /></figure>
       </div>
     </section>
     <section class="services-section section" id="services" aria-labelledby="services-title">
@@ -61,16 +61,18 @@ const headline = ['DARWIN', 'ANATHAPINDIKA.'];
         <div><p class="eyebrow">Get in touch</p><h2 id="contact-title" data-reveal>Something in mind?</h2></div>
         <div class="contact-aside" data-reveal>
           <p>Tell me what you want to build and when you’d like to launch.</p>
-          <a class="solid-link inquiry-link" href="https://wa.me/628117417151" target="_blank" rel="noopener noreferrer">Chat on WhatsApp ↗</a>
-          <a class="text-link email-link" href="mailto:darwinanathapindika@gmail.com">Kirim email ↗</a>
-          <button class="text-link contact-link" id="open-contact">Prepare a project brief</button>
-          <nav class="social-links" aria-label="Social links">
-          <a href="https://www.linkedin.com/in/darwin-anathapindika" target="_blank" rel="noreferrer" aria-label="LinkedIn"><span class="social-icon social-linkedin">in</span><span>LinkedIn</span></a>
-          <a href="https://www.instagram.com/darwinanatha_/" target="_blank" rel="noreferrer" aria-label="Instagram"><span class="social-icon social-instagram">◎</span><span>Instagram</span></a>
-          <a href="https://github.com/drwn21" target="_blank" rel="noreferrer" aria-label="GitHub"><span class="social-icon social-github">⌁</span><span>GitHub</span></a>
-        </nav></div>
+          <div class="contact-actions">
+            <a class="solid-link inquiry-link" href="https://wa.me/628117417151" target="_blank" rel="noopener noreferrer">Chat on WhatsApp ↗</a>
+            <a class="text-link email-link" href="mailto:darwinanathapindika@gmail.com">Send an email ↗</a>
+          </div>
+          <button class="text-link contact-link" id="open-contact">Prepare a project brief ↗</button>
+        </div>
       </div>
-      <footer class="footer"><span>© {new Date().getFullYear()} Darwin Anathapindika</span><a href="#home">Back to top</a></footer>
+      <footer class="footer">
+        <span>© {new Date().getFullYear()} Darwin Anathapindika</span>
+        <SocialLinks />
+        <a href="#home">Back to top ↑</a>
+      </footer>
     </section>
   </main>
   <dialog id="contact-dialog" aria-labelledby="contact-dialog-title">
@@ -120,13 +122,13 @@ const headline = ['DARWIN', 'ANATHAPINDIKA.'];
       for(const letter of letters){
         const rect=letter.getBoundingClientRect();
         const d=Math.hypot(x-rect.left-rect.width/2,y-rect.top-rect.height/2);
-        const value=460+Math.max(0,1-d/155)*290;
+        const value=550+Math.max(0,1-d/155)*250;
         gsap.to(letter,{fontWeight:value,duration:.38,overwrite:true,ease:'power2.out'});
       }
     };
     if(matchMedia('(hover:hover) and (pointer:fine)').matches){
       headline.addEventListener('pointermove',e=>{if(isReduced())return;x=e.clientX;y=e.clientY;if(!pending)pending=requestAnimationFrame(updateLetters)},{passive:true});
-      headline.addEventListener('pointerleave',()=>{if(pending)cancelAnimationFrame(pending);pending=0;gsap.to(letters,{fontWeight:460,duration:.35,overwrite:true});});
+      headline.addEventListener('pointerleave',()=>{if(pending)cancelAnimationFrame(pending);pending=0;gsap.to(letters,{fontWeight:550,duration:.35,overwrite:true});});
     }
     document.querySelectorAll<HTMLButtonElement>('.work-row').forEach(btn=>{
       const panel = document.getElementById(btn.getAttribute('aria-controls')!)!;
@@ -205,13 +207,27 @@ const headline = ['DARWIN', 'ANATHAPINDIKA.'];
   .hero { padding-block: clamp(36px, 5vw, 82px); }
   .hero-layout { display: block; max-width: none; margin: 0; }
   .hero-content { min-width: 0; }
-  .headline { margin-top: 24px; font: 450 clamp(28px, 5.8vw, 96px)/.96 'Newsreader Variable', Georgia, serif; letter-spacing: -.055em; }
+  .headline { margin-top: 24px; font: 550 clamp(28px, 5.8vw, 96px)/1.05 'Instrument Sans Variable', Arial, sans-serif; letter-spacing: -.055em; }
   .hero-bottom { display: grid; gap: 22px; margin-top: 24px; }
   .hero-description { display: grid; gap: 14px; max-width: 640px; }
   .hero-description p { max-width: none; }
   .profile-left p + p { margin-top: 18px; }
-  .email-link { display: table; margin-bottom: 16px; }
-  .contact-inner { align-items: start; }
+  .contact { padding-top: clamp(36px, 4vw, 60px); }
+  .contact-inner { grid-template-columns: 1fr 1fr; align-items: center; gap: 7vw; padding-bottom: 36px; }
+  .contact h2 { max-width: 520px; font-size: clamp(38px, 5.4vw, 76px); }
+  .contact-aside { padding-top: 16px; }
+  .contact-aside p { max-width: 420px; margin-bottom: 20px; }
+  .contact-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; }
+  .contact-actions .inquiry-link { margin: 0; }
+  .email-link { margin: 0; font-size: 14px; }
+  .contact-link { display: block; margin-top: 18px; border: 0; background: none; padding: 0; text-align: left; font-size: 12px; font-weight: 400; color: #aaa; }
+  .footer { flex-wrap: wrap; gap: 18px; }
+  .footer :global(.social-links) { margin-top: 0; }
+  @media(max-width: 650px) {
+    .contact-inner { grid-template-columns: 1fr; gap: 24px; }
+    .contact-aside { padding-top: 0; }
+    .footer { align-items: start; flex-direction: column; }
+  }
   @media(max-width: 700px) {
     .headline { font-size: clamp(28px, 7.5vw, 52px); }
   }

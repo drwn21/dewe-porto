@@ -1,0 +1,92 @@
+---
+import '@fontsource-variable/manrope';
+import '@fontsource-variable/newsreader';
+import '../styles/global.css';
+import SocialLinks from '../components/SocialLinks.astro';
+const options = [
+  { id: 'a', title: 'A — Rapat di kiri', description: 'Judul, deskripsi, dan kontak jadi satu grup. Social links di baris bawah.' },
+  { id: 'b', title: 'B — Dua kolom seimbang', description: 'Judul di kiri, kontak di kanan yang lebih dekat. Lebar kolom dibagi lebih rata.' },
+  { id: 'c', title: 'C — Fokus di tengah', description: 'Judul dan tombol dipusatkan. Cocok kalau mau penutup yang lebih tegas.' }
+];
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pilihan footer — Darwin</title>
+  </head>
+  <body id="top">
+    <header class="preview-heading">
+      <a href="/" class="text-link">← Portfolio</a>
+      <h1>Pilih layout footer</h1>
+      <p>Bandingin penempatannya. Footer utama belum diganti.</p>
+      <nav aria-label="Pilihan footer">{options.map(option => <a href={`#option-${option.id}`}>{option.id.toUpperCase()}</a>)}</nav>
+    </header>
+    <main>
+      {options.map(option => (
+        <section class="option" id={`option-${option.id}`}>
+          <header class="option-label">
+            <h2>{option.title}</h2>
+            <p>{option.description}</p>
+          </header>
+          <div class:list={['footer-demo', `layout-${option.id}`]}>
+            <div class="demo-main">
+              <div class="demo-title">
+                <p class="demo-eyebrow">GET IN TOUCH</p>
+                <h3>Something in mind?</h3>
+              </div>
+              <div class="demo-contact">
+                <p class="demo-description">Tell me what you want to build<br />and when you’d like to launch.</p>
+                <div class="demo-actions">
+                  <a class="whatsapp" href="https://wa.me/628117417151" target="_blank" rel="noopener noreferrer">Chat on WhatsApp ↗</a>
+                  <a class="email" href="mailto:darwinanathapindika@gmail.com">Send an email ↗</a>
+                </div>
+                <span class="brief">Prepare a project brief ↗</span>
+              </div>
+            </div>
+            <div class="demo-bottom">
+              <span>© 2026 Darwin Anathapindika</span>
+              <SocialLinks />
+              <a href="#top">Back to top ↑</a>
+            </div>
+          </div>
+        </section>
+      ))}
+    </main>
+  </body>
+</html>
+<style>
+  .preview-heading { padding: 32px 5vw 24px; }
+  h1 { margin: 22px 0 12px; font-size: 32px; letter-spacing: -.04em; }
+  .preview-heading > p, .option-label p { color: var(--muted); }
+  .preview-heading nav { display: flex; gap: 12px; margin-top: 20px; }
+  .preview-heading nav a { border: 1px solid var(--line); padding: 6px 20px; }
+  .option { margin-bottom: 44px; scroll-margin-top: 16px; }
+  .option-label { padding: 20px 5vw; }
+  .option-label h2 { font-size: 22px; font-weight: 600; margin-bottom: 4px; }
+  .option-label p { font-size: 14px; }
+  .footer-demo { color: #f8f8f6; background: #212120; padding: 44px 5vw 22px; }
+  .demo-eyebrow { color: #b9b9b5; font-size: 12px; letter-spacing: .05em; }
+  h3 { font-size: clamp(38px, 5.4vw, 76px); font-weight: 460; letter-spacing: -.065em; line-height: 1.08; margin: 18px 0 24px; }
+  .demo-description { color: #c5c5c1; font-size: 16px; line-height: 1.6; margin-bottom: 20px; }
+  .demo-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; }
+  .whatsapp { display: inline-block; background: #f8f8f6; color: #212120; padding: 13px 20px; font-size: 14px; }
+  .email { border-bottom: 1px solid currentColor; font-size: 14px; }
+  .brief { display: block; color: #aaa; font-size: 12px; margin-top: 18px; }
+  .demo-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; border-top: 1px solid #555; padding-top: 20px; margin-top: 36px; font-size: 12px; color: #b9b9b5; }
+  .demo-bottom nav { display: flex; gap: 20px; flex-wrap: wrap; }
+  .demo-bottom :global(.social-links) { margin-top: 0; }
+  .layout-b .demo-main { display: grid; grid-template-columns: 1fr 1fr; gap: 7vw; align-items: center; }
+  .layout-b h3 { max-width: 520px; }
+  .layout-b .demo-contact { padding-top: 16px; }
+  .layout-c .demo-main { text-align: center; }
+  .layout-c .demo-actions { justify-content: center; }
+  .layout-c .demo-description br { display: none; }
+  .layout-c h3 { margin-bottom: 18px; }
+  @media(max-width: 650px) {
+    .layout-b .demo-main { grid-template-columns: 1fr; gap: 0; }
+    .demo-bottom { align-items: start; flex-direction: column; }
+    .demo-actions { gap: 18px; }
+  }
+</style>
