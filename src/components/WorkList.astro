@@ -1,0 +1,31 @@
+---
+const items = [
+ {id:'interart',name:'Interart Music Academy',type:'Client project',scope:'Web application / Business system',description:'A digital workspace for supporting the day-to-day administration of a music academy.',direction:'Centralize operational workflows in a single, maintainable application. A more detailed case study and approved screenshots will be added later.'},
+ {id:'studio',name:'Studio website',type:'Design concept',scope:'Web design / Front-end',description:'An independent creative studio website concept, exploring typography, negative space and a clear path to contact.',direction:'An illustrative study in editorial composition and responsive design, not a commissioned project.'},
+ {id:'operations',name:'Operations dashboard',type:'Design concept',scope:'Web application / UI design',description:'A workspace concept for organizing ongoing tasks and business activity.',direction:'An illustrative interface study for information hierarchy, readable tables and everyday workflows, not a live client system.'}
+];
+---
+<section class="work section" id="work" aria-labelledby="work-title">
+  <header class="section-head" data-reveal>
+    <h2 id="work-title">Selected work</h2>
+    <p>Projects &amp; design explorations.</p>
+  </header>
+  <div class="work-list">
+    {items.map(item => (
+      <article class="work-item" data-reveal>
+        <button class="work-row" type="button" aria-expanded="false" aria-controls={`detail-${item.id}`}>
+          <span class="work-name">{item.name}</span>
+          <span class="work-scope">{item.scope}</span>
+          <span class="work-type">{item.type}</span>
+          <span class="work-indicator" aria-hidden="true"></span>
+        </button>
+        <div class="work-panel" id={`detail-${item.id}`} hidden>
+          <div class="panel-inner">
+            <div><p class="panel-label">{item.type}</p><h3>{item.name}</h3></div>
+            <div><p class="panel-summary">{item.description}</p><p class="panel-note">{item.direction}</p></div>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

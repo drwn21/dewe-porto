@@ -1,0 +1,17 @@
+{
+  "name": "darwin-clean-portfolio",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "astro": "^5.0.0",
+    "gsap": "^3.12.5",
+    "@fontsource-variable/manrope": "^5.1.0",
+    "@fontsource-variable/newsreader": "^5.1.0"
+  }
+}
