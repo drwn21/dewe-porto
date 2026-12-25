@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pilih motion — Darwin</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 36px clamp(20px,5vw,80px); background: #f8f8f6; color: #222; font-family: Arial,sans-serif; }
+    h1 { font-size: 32px; letter-spacing: -1px; margin: 0 0 12px; }
+    p { color: #666; line-height: 1.5; }
+    article { padding: 24px 0; border-top: 1px solid #ccc; }
+    h2 { font-size: 21px; margin: 0; }
+    header { display: flex; justify-content: space-between; gap: 20px; align-items: center; }
+    button { padding: 10px 16px; border: 1px solid #222; background: #222; color: white; cursor: pointer; }
+    .stage { overflow: hidden; background: #e8e8e3; padding-block: 10px; }
+    .row { padding: 17px 22px; background: #222; color: #fafafa; margin-block: 4px; display: flex; justify-content: space-between; }
+    .row:nth-child(2) { background: #3b3b38; }
+    .row:nth-child(3) { background: #555550; }
+    .playing .row { animation: slide .75s linear both; }
+    .playing .row:nth-child(2) { animation-delay: .18s; }
+    .playing .row:nth-child(3) { animation-delay: .36s; }
+    .b.playing .row { animation-name: push; animation-duration: 1s; }
+    .c.playing .row { animation-name: wipe; animation-duration: .8s; }
+    @keyframes slide { from { transform: translateX(-105%); } to { transform: translateX(0); } }
+    @keyframes push { 0% { transform: translateX(-105%); } 78% { transform: translateX(14px); } 100% { transform: translateX(0); } }
+    @keyframes wipe { from { clip-path: inset(0 100% 0 0); transform: translateX(-40px); } to { clip-path: inset(0); transform: translateX(0); } }
+    @media(prefers-reduced-motion: reduce) { .playing .row { animation-duration: .01ms; animation-delay: 0s; } }
+  </style>
+</head>
+<body>
+  <h1>Pilih sliding yang lo maksud</h1>
+  <p>Klik Putar ulang buat bandingin. Semua contoh tanpa fade.</p>
+  <article>
+    <header><h2>A · Slide lurus</h2><button>Putar ulang A</button></header>
+    <p>Geser dari luar kiri dengan kecepatan rata, lalu berhenti langsung.</p>
+    <div class="stage a"></div>
+  </article>
+  <article>
+    <header><h2>B · Slide dengan dorongan</h2><button>Putar ulang B</button></header>
+    <p>Geser jauh, sedikit lewat posisi akhir, lalu balik pas ke tempatnya.</p>
+    <div class="stage b"></div>
+  </article>
+  <article>
+    <header><h2>C · Reveal menyapu</h2><button>Putar ulang C</button></header>
+    <p>Project terbuka dari kiri ke kanan seperti disapu, dengan sedikit pergeseran.</p>
+    <div class="stage c"></div>
+  </article>
+  <script>
+    document.querySelectorAll('article').forEach(article => {
+      const stage = article.querySelector('.stage');
+      ['InterArt Music Academy', 'DOOIT', 'Aurelian'].forEach(name => {
+        const row = document.createElement('div');
+        row.className = 'row';
+        row.textContent = name;
+        stage.append(row);
+      });
+      article.querySelector('button').addEventListener('click', () => {
+        stage.classList.remove('playing');
+        requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.add('playing')));
+      });
+    });
+  </script>
+</body>
+</html>

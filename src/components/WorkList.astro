@@ -1,31 +1,89 @@
 ---
 const items = [
- {id:'interart',name:'Interart Music Academy',type:'Client project',scope:'Web application / Business system',description:'A digital workspace for supporting the day-to-day administration of a music academy.',direction:'Centralize operational workflows in a single, maintainable application. A more detailed case study and approved screenshots will be added later.'},
- {id:'studio',name:'Studio website',type:'Design concept',scope:'Web design / Front-end',description:'An independent creative studio website concept, exploring typography, negative space and a clear path to contact.',direction:'An illustrative study in editorial composition and responsive design, not a commissioned project.'},
- {id:'operations',name:'Operations dashboard',type:'Design concept',scope:'Web application / UI design',description:'A workspace concept for organizing ongoing tasks and business activity.',direction:'An illustrative interface study for information hierarchy, readable tables and everyday workflows, not a live client system.'}
+ {id:'interart',name:'Interart Music Academy',type:'Client project',scope:'Web application / Business system',description:'A responsive academy website and business system designed around discovery, trust and day-to-day operations.',direction:'From the first impression to teacher discovery, the experience keeps the academy’s learning offer clear and approachable.',visuals:[{src:'/images/interart-hero.jpg',alt:'InterArt Music Academy website hero',kind:'laptop'},{src:'/images/interart-experience.png',alt:'InterArt Music Academy experience section',kind:'tablet'}]},
+ {id:'dooit',name:'DOOIT',type:'Product project',scope:'Learning platform / Web application',description:'A learning platform that brings finance, entrepreneurship and self-improvement modules into one focused space.',direction:'I worked on the front-end experience across modules, library, forum and profile flows. Screenshot from the original DOOIT repository.',visuals:[{src:'/images/dooit-home-reference.png',alt:'DOOIT home page screenshot inside a tablet mockup',kind:'tablet'},{src:'/images/dooit-modules.png',alt:'DOOIT modules page screenshot inside a wide tablet mockup',kind:'tablet'}]},
+ {id:'aurelian',name:'Aurelian',type:'Automation project',scope:'Telegram bot / GMGN + Jupiter',description:'An experimental Solana trading bot controlled through Telegram, from token discovery to position management.',direction:'The bot screens GMGN-ranked tokens, scores originality and safety, executes through Jupiter, then reports positions, PNL and risk events back to Telegram.',preview:'telegram'},
 ];
 ---
 <section class="work section" id="work" aria-labelledby="work-title">
-  <header class="section-head" data-reveal>
-    <h2 id="work-title">Selected work</h2>
-    <p>Projects &amp; design explorations.</p>
+  <div data-work-entrance>
+  <header class="section-head work-heading">
+    <h2 id="work-title">SELECTED WORK</h2>
+    <p>Open a project to see the work.</p>
   </header>
+  </div>
   <div class="work-list">
     {items.map(item => (
-      <article class="work-item" data-reveal>
+      <article class="work-item">
+        <div data-work-entrance>
         <button class="work-row" type="button" aria-expanded="false" aria-controls={`detail-${item.id}`}>
           <span class="work-name">{item.name}</span>
           <span class="work-scope">{item.scope}</span>
           <span class="work-type">{item.type}</span>
           <span class="work-indicator" aria-hidden="true"></span>
         </button>
+        </div>
         <div class="work-panel" id={`detail-${item.id}`} hidden>
-          <div class="panel-inner">
+          <div class:list={["panel-inner", item.visuals && "has-visuals"]}>
             <div><p class="panel-label">{item.type}</p><h3>{item.name}</h3></div>
-            <div><p class="panel-summary">{item.description}</p><p class="panel-note">{item.direction}</p></div>
+            <div class="panel-copy"><p class="panel-summary">{item.description}</p><p class="panel-note">{item.direction}</p></div>
           </div>
+          {item.visuals && <div class="project-visuals" aria-label={`${item.name} project previews`}>
+            {item.visuals.map((visual, index) => <figure class:list={[visual.raw ? "screenshot-visual" : "device-mockup", !visual.raw && `device-${visual.kind ?? 'laptop'}`, !visual.raw && index === 1 && "device-mockup-secondary"]}>
+              {!visual.raw && <div class="device-bar"><i></i><i></i><i></i><span>{item.name.toLowerCase().replaceAll(' ', '')}.com</span></div>}
+              <div class:list={[visual.raw ? "screenshot-frame" : "device-screen"]}><img src={visual.src} alt={visual.alt} loading="lazy" /></div>
+              {!visual.raw && visual.kind === 'laptop' && <div class="laptop-base" aria-hidden="true"></div>}
+            </figure>)}
+          </div>}
+          {item.preview === 'telegram' && <div class="bot-preview" aria-label="Aurelian Telegram and GMGN bot preview">
+            <div class="telegram-shell">
+              <div class="telegram-top"><span class="telegram-avatar">A</span><div><strong>Aurelian Bot</strong><small>GMGN sniper · online</small></div><span class="telegram-menu">•••</span></div>
+              <div class="telegram-chat">
+                <div class="chat-date">TODAY</div>
+                <div class="chat-bubble bot-bubble"><small>GMGN SIGNAL · SOLANA</small><strong>$BULLY</strong><span>Originality score <b>84/100</b></span><span>MC $42.8K · Liq $18.4K</span><span>Smart money 3 · Holders 128</span><button>View position ↗</button></div>
+                <div class="chat-bubble system-bubble"><span>✅ Safety gates passed</span><span>Rug check · bundler · sell-back probe</span></div>
+                <div class="chat-bubble bot-bubble compact"><small>POSITION UPDATE</small><strong>+$0.184 SOL · +32.6%</strong><span>TP hit · partial sell 40%</span><span>Trailing stop armed at 15%</span></div>
+              </div>
+              <div class="telegram-input">/positions <span>➤</span></div>
+            </div>
+            <div class="bot-system-card"><span class="panel-label">System map</span><strong>GMGN → screening → Jupiter</strong><p>Theme cohorts, originality scoring, rug checks, bundler detection, TP/SL and trailing-stop monitoring.</p><div class="bot-flow"><i>GMGN</i><b>→</b><i>Risk gates</i><b>→</b><i>Jupiter</i></div></div>
+          </div>}
+          {item.id === 'interart' && <a class="project-inquiry text-link" href="https://interartmusicacademy.com" target="_blank" rel="noopener noreferrer">Visit interartmusicacademy.com ↗</a>}
+          {item.id === 'aurelian' && <a class="project-inquiry text-link" href="https://github.com/drwn21/darwin-aurelian" target="_blank" rel="noopener noreferrer">View Aurelian on GitHub ↗</a>}
+          <a class="project-inquiry text-link" href="#contact">Discuss a similar project ↗</a>
         </div>
       </article>
     ))}
   </div>
 </section>
+<style>
+  .project-inquiry { margin: 0 var(--gutter) 32px; }
+</style>
+<script>
+  import gsap from 'gsap';
+
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const rows = document.querySelectorAll<HTMLElement>('.work-heading, .work-row');
+    gsap.set(rows, { clipPath: 'inset(0 100% 0 0)', x: -40 });
+    const observer = new IntersectionObserver(entries => {
+      entries.filter(entry => !entry.isIntersecting).forEach(({ target }) => {
+        const row = target.firstElementChild!;
+        gsap.killTweensOf(row);
+        gsap.set(row, { clipPath: 'inset(0 100% 0 0)', x: -40 });
+      });
+      const entering = entries.filter(entry => entry.isIntersecting);
+      entering.forEach(({ target }, index) => {
+        gsap.to(target.firstElementChild, {
+          x: 0, clipPath: 'inset(0 0% 0 0)', duration: 0.8, delay: index * 0.18,
+          ease: 'none', clearProps: 'clipPath,transform', overwrite: true
+        });
+      });
+    }, { threshold: 0 });
+    document.querySelectorAll('[data-work-entrance]').forEach(trigger => observer.observe(trigger));
+    return () => {
+      observer.disconnect();
+      gsap.killTweensOf(rows);
+      gsap.set(rows, { clearProps: 'clipPath,transform' });
+    };
+  });
+</script>

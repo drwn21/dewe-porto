@@ -1,0 +1,106 @@
+---
+import '@fontsource-variable/manrope';
+import '@fontsource-variable/newsreader';
+import '../styles/global.css';
+
+const packages = [
+  {
+    id: 'a', name: 'Package A', title: 'Website development', price: 'Rp2.800.000',
+    description: 'A business website ready for launch.',
+    features: [
+      'UI/UX collaboration and responsive development for up to 5 main pages',
+      'Project management dashboard',
+      'First-year domain and free-plan hosting setup',
+      '2 design revision rounds and 30-day implementation bug fixes'
+    ]
+  },
+  {
+    id: 'b', name: 'Package B', title: 'Website + maintenance', price: 'Rp3.500.000',
+    description: 'A business website with ongoing care after launch.',
+    features: [
+      'Everything in Package A',
+      '12 months of website maintenance',
+      'Content, link, and project updates',
+      'Minor interface adjustments and bug fixes'
+    ]
+  },
+  {
+    id: 'c', name: 'Package C', title: 'Automation', price: 'Scope-based quote',
+    description: 'Reduce repetitive work by connecting the tools you use.',
+    features: [
+      'Examples include notifications, reporting, and data syncing',
+      'Bot or API integrations based on your workflow',
+      'Scope, timing, and pricing agreed after consultation'
+    ]
+  },
+  {
+    id: 'd', name: 'Package D', title: 'Custom business systems', price: 'Custom quote',
+    description: 'A web application built around your operations.',
+    features: [
+      'ERP modules, CRM, and inventory management',
+      'Payment gateway integrations and invoicing',
+      'Booking, approval workflows, and reporting dashboards',
+      'Modules, integrations, and pricing tailored to your requirements'
+    ]
+  }
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Explore Darwin Anathapindika's website, maintenance, automation, and custom business system packages." />
+    <title>Service packages — Darwin Anathapindika</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Darwin Anathapindika, home"><span class="brand-symbol" aria-hidden="true"><img src="/images/logo-options/b.png" alt="" /></span></a>
+      <nav class="navigation" aria-label="Main navigation">
+        <a href="/#services">Services</a>
+        <a href="/#work">Work</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </header>
+    <main class="packages-page">
+      <header class="packages-intro">
+        <a class="text-link" href="/#services">← Back to services</a>
+        <h1>Find the right fit<br />for your project.</h1>
+        <p>I build business websites, automation, and custom systems. Explore the options below, then tell me what your project needs.</p>
+      </header>
+      <div class="packages-grid">
+        {packages.map(pkg => (
+          <article class="package-card" id={pkg.id}>
+            <p class="eyebrow">{pkg.name}</p>
+            <h2>{pkg.title}</h2>
+            <p class="package-price">{pkg.price}</p>
+            <p class="package-description">{pkg.description}</p>
+            <ul>{pkg.features.map(feature => <li>{feature}</li>)}</ul>
+            <a class="solid-link" href={`https://wa.me/628117417151?text=${encodeURIComponent('Hi Darwin, I would like to discuss ' + pkg.name + ' for my project.')}`} target="_blank" rel="noopener noreferrer">Discuss {pkg.name} ↗</a>
+          </article>
+        ))}
+      </div>
+      <footer class="packages-footer">
+        <p>Have something else in mind?</p>
+        <a class="text-link" href="mailto:darwinanathapindika@gmail.com">Email me ↗</a>
+      </footer>
+    </main>
+  </body>
+</html>
+<style>
+  .packages-page { padding: clamp(32px, 6vw, 90px) var(--gutter); }
+  .packages-intro { max-width: 840px; margin-bottom: 48px; }
+  h1 { font: 450 clamp(42px, 6vw, 80px)/1.04 'Newsreader Variable', Georgia, serif; letter-spacing: -.045em; margin: 32px 0 22px; }
+  .packages-intro > p { color: var(--muted); max-width: 620px; font-size: 18px; }
+  .packages-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .package-card { display: flex; flex-direction: column; padding: clamp(24px, 3vw, 44px); background: #edede8; border: 1px solid var(--line); scroll-margin-top: 100px; }
+  .package-card:nth-child(2) { background: #e3e3db; }
+  h2 { font-size: clamp(24px, 2.6vw, 36px); font-weight: 550; letter-spacing: -.04em; line-height: 1.2; margin: 10px 0 20px; }
+  .package-price { font-size: clamp(26px, 3vw, 40px); letter-spacing: -.04em; margin-bottom: 16px; }
+  .package-description { color: var(--muted); }
+  ul { padding-left: 20px; margin: 24px 0 32px; line-height: 1.7; font-size: 15px; }
+  li + li { margin-top: 10px; }
+  .package-card > a { margin-top: auto; align-self: start; }
+  .packages-footer { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; margin-top: 48px; border-top: 1px solid var(--line); padding-top: 24px; }
+  @media(max-width: 650px) { .packages-grid { grid-template-columns: 1fr; } }
+</style>

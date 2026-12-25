@@ -1,0 +1,30 @@
+---
+const services = [
+  { title: 'Business websites', description: 'Landing pages and company websites built around your business.' },
+  { title: 'Custom web applications', description: 'Dashboards, member areas, and web apps tailored to how your team works.' },
+  { title: 'Business systems & automation', description: 'Connected tools and workflows that simplify everyday operations.' },
+  { title: 'Maintenance & support', description: 'Ongoing updates and support to keep your website running smoothly.' }
+];
+---
+<div class="service-overview">
+  <div class="service-grid">
+    {services.map(service => (
+      <article data-reveal>
+        <h3>{service.title}</h3>
+        <p>{service.description}</p>
+      </article>
+    ))}
+  </div>
+  <div class="service-action">
+    <a class="solid-link" href="/packages/">Explore packages ↗</a>
+  </div>
+</div>
+<style>
+  .service-overview { padding: 0 var(--gutter); }
+  .service-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(24px, 5vw, 80px); }
+  article { border-top: 1px solid var(--line); padding: 28px 0; }
+  h3 { margin: 0 0 10px; font-size: clamp(22px, 2.2vw, 32px); font-weight: 550; letter-spacing: -.04em; }
+  p { max-width: 520px; color: var(--muted); }
+  .service-action { text-align: center; margin-top: 24px; }
+  @media(max-width: 600px) { .service-grid { grid-template-columns: 1fr; } }
+</style>
