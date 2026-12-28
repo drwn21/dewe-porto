@@ -53,7 +53,12 @@ const headline = ['Solving Your', 'Digital Challenges.'];
       </div>
     </section>
     <section class="services-section section" id="services" aria-labelledby="services-title">
-      <header class="section-head" data-reveal><h2 id="services-title">Digital products for your next move.</h2><p>Services I provide.</p></header>
+      <div data-service-entrance>
+        <header class="section-head">
+          <div class="service-line"><h2 id="services-title" data-service-line>Digital products for your next move.</h2></div>
+          <div class="service-line"><p data-service-line>Services I provide.</p></div>
+        </header>
+      </div>
       <Services />
     </section>
     <section class="contact" id="contact" aria-labelledby="contact-title">
@@ -89,6 +94,54 @@ const headline = ['Solving Your', 'Digital Challenges.'];
     import gsap from 'gsap';
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const isReduced = () => reduced.matches;
+    let returningToServices = false;
+    try {
+      const returnTime = Number(sessionStorage.getItem('packages-return'));
+      sessionStorage.removeItem('packages-return');
+      returningToServices = location.hash === '#services' && returnTime > 0 && Date.now() - returnTime < 15000;
+    } catch {
+      // The link still reaches Services when browser storage is disabled.
+    }
+    const services = document.getElementById('services')!;
+    if (returningToServices && !isReduced()) {
+      const revealServices = () => {
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          services.scrollIntoView({ behavior: 'instant', block: 'start' });
+        }));
+      };
+      if (document.readyState === 'complete') revealServices();
+      else addEventListener('load', revealServices, { once: true });
+    }
+    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+      const triggers = [...services.querySelectorAll<HTMLElement>('[data-service-entrance]')];
+      const panels = [...services.querySelectorAll<HTMLElement>('[data-service-line]')];
+      const hiddenState = { yPercent: 105 };
+      gsap.set(panels, hiddenState);
+      const serviceObserver = new IntersectionObserver(entries => {
+        entries.filter(entry => !entry.isIntersecting).forEach(({ target }) => {
+          const lines = target.querySelectorAll('[data-service-line]');
+          gsap.killTweensOf(lines);
+          gsap.set(lines, hiddenState);
+        });
+        entries.filter(entry => entry.isIntersecting).forEach(({ target }, index) => {
+          gsap.to(target.querySelectorAll('[data-service-line]'), {
+            yPercent: 0,
+            duration: 0.65,
+            delay: index * 0.14,
+            stagger: 0.12,
+            ease: 'power2.out',
+            overwrite: true,
+            clearProps: 'transform'
+          });
+        });
+      });
+      triggers.forEach(trigger => serviceObserver.observe(trigger));
+      return () => {
+        serviceObserver.disconnect();
+        gsap.killTweensOf(panels);
+        gsap.set(panels, { clearProps: 'transform' });
+      };
+    });
     const progress = document.querySelector<HTMLElement>('.scroll-progress');
     const updateProgress = () => {
       if (!progress) return;
@@ -205,6 +258,7 @@ const headline = ['Solving Your', 'Digital Challenges.'];
 </html>
 <style>
   .hero { padding-block: clamp(36px, 5vw, 82px); }
+  .service-line { overflow: hidden; }
   .hero-layout { display: block; max-width: none; margin: 0; }
   .hero-content { min-width: 0; }
   .headline { margin-top: 24px; font: 550 clamp(28px, 5.8vw, 96px)/1.05 'Instrument Sans Variable', Arial, sans-serif; letter-spacing: -.055em; }
